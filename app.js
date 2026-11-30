@@ -36,7 +36,12 @@
       var el = form.elements[c.id];
       var vazio = !valor(c.id);
       el.setAttribute("aria-invalid", vazio ? "true" : "false");
-      if (vazio) faltando.push(c);
+      if (vazio) {
+        el.setAttribute("aria-describedby", "erro");
+        faltando.push(c);
+      } else {
+        el.removeAttribute("aria-describedby");
+      }
     });
     if (faltando.length) {
       erro.textContent = "Preencha " + faltando.map(function (c) { return c.nome; }).join(", ") + ".";
@@ -52,6 +57,7 @@
     form.elements[c.id].addEventListener("input", function () {
       if (this.getAttribute("aria-invalid") === "true" && this.value.trim()) {
         this.setAttribute("aria-invalid", "false");
+        this.removeAttribute("aria-describedby");
       }
     });
   });
