@@ -3,9 +3,23 @@
 (function () {
   var WHATSAPP = "5561996700424";
   var EMAIL = "nexusdistribuicaodf@gmail.com";
+
+  /* Cabeçalho fixo: ganha o fio laranja e a sombra assim que a página rola. */
+  var topo = document.getElementById("topo");
+  if (topo) {
+    var marcar = function () { topo.classList.toggle("rolou", window.scrollY > 8); };
+    window.addEventListener("scroll", marcar, { passive: true });
+    marcar();
+  }
+
   var form = document.getElementById("form-cotacao");
   if (!form) return;
   var erro = document.getElementById("erro");
+  var CAMPOS = [
+    { id: "nome", nome: "seu nome" },
+    { id: "retorno", nome: "um telefone ou e-mail para retorno" },
+    { id: "pedido", nome: "o que você precisa" }
+  ];
 
   function valor(id) { return form.elements[id].value.trim(); }
 
@@ -18,25 +32,48 @@
 
   function validar() {
     var faltando = [];
-    if (!valor("nome")) faltando.push("seu nome");
-    if (!valor("retorno")) faltando.push("um telefone ou e-mail para retorno");
-    if (!valor("pedido")) faltando.push("o que você precisa");
+    CAMPOS.forEach(function (c) {
+      var el = form.elements[c.id];
+      var vazio = !valor(c.id);
+      el.setAttribute("aria-invalid", vazio ? "true" : "false");
+      if (vazio) faltando.push(c);
+    });
     if (faltando.length) {
-      erro.textContent = "Preencha " + faltando.join(", ") + ".";
+      erro.textContent = "Preencha " + faltando.map(function (c) { return c.nome; }).join(", ") + ".";
+      form.elements[faltando[0].id].focus();
       return false;
     }
     erro.textContent = "";
     return true;
   }
 
-  form.addEventListener("click", function (ev) {
-    var botao = ev.target.closest("button[data-canal]");
-    if (!botao || !validar()) return;
+  /* Limpa o aviso do campo assim que a pessoa começa a corrigir. */
+  CAMPOS.forEach(function (c) {
+    form.elements[c.id].addEventListener("input", function () {
+      if (this.getAttribute("aria-invalid") === "true" && this.value.trim()) {
+        this.setAttribute("aria-invalid", "false");
+      }
+    });
+  });
+
+  function enviar(canal) {
+    if (!validar()) return;
     var texto = montarTexto();
-    if (botao.dataset.canal === "whatsapp") {
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
-    } else {
+    if (canal === "email") {
       window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Pedido de cotação") + "&body=" + encodeURIComponent(texto);
+    } else {
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     }
+  }
+
+  /* Enter em qualquer campo de uma linha envia pelo WhatsApp. */
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    enviar("whatsapp");
+  });
+
+  form.addEventListener("click", function (ev) {
+    var botao = ev.target.closest("button[data-canal='email']");
+    if (botao) enviar("email");
   });
 })();

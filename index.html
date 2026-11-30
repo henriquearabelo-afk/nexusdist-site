@@ -45,19 +45,19 @@
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
-<div class="topo-heroi">
-  <header class="cabecalho">
-    <div class="wrap">
-      <a href="/" aria-label="Nexus, página inicial"><img class="logo" src="img/logo-reversa-branca.png" width="640" height="233" alt="Nexus"></a>
-      <nav class="menu" aria-label="Principal">
-        <a href="#fornecimento">Fornecimento</a>
-        <a href="#atendimento">Atendimento</a>
-        <a href="#empresa">Quem atendemos</a>
-        <a class="btn btn-primario" href="#contato">Pedir cotação</a>
-      </nav>
-    </div>
-  </header>
+<header class="cabecalho" id="topo">
+  <div class="wrap">
+    <a href="/" aria-label="Nexus, página inicial"><img class="logo" src="img/logo-reversa-branca.png" width="640" height="233" alt="Nexus"></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#fornecimento">Fornecimento</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#empresa">Quem atendemos</a>
+      <a class="btn btn-primario" href="#contato">Pedir cotação</a>
+    </nav>
+  </div>
+</header>
 
+<div class="topo-heroi">
   <div class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <section class="heroi" aria-labelledby="titulo-heroi">
@@ -69,6 +69,11 @@
           <a class="btn btn-primario" href="#contato">Pedir cotação</a>
           <a class="btn btn-contorno" href="#fornecimento">Ver o que fornecemos</a>
         </div>
+        <ul class="fatos">
+          <li>Empresa de Pequeno Porte</li>
+          <li>Cotação por escrito</li>
+          <li>Nota fiscal eletrônica</li>
+        </ul>
       </div>
 
       <aside class="ficha" aria-labelledby="titulo-ficha">
@@ -193,11 +198,11 @@
           <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" autocomplete="name" required></div>
           <div class="campo"><label for="org">Empresa ou órgão</label><input id="org" name="org" type="text" autocomplete="organization"></div>
         </div>
-        <div class="campo"><label for="retorno">Telefone ou e-mail para retorno</label><input id="retorno" name="retorno" type="text" autocomplete="email" required></div>
+        <div class="campo"><label for="retorno">Telefone ou e-mail para retorno</label><input id="retorno" name="retorno" type="text" required></div>
         <div class="campo"><label for="pedido">O que você precisa</label><textarea id="pedido" name="pedido" required placeholder="Item, quantidade, prazo e local de entrega"></textarea></div>
         <p class="erro" id="erro" role="alert"></p>
         <div class="acoes">
-          <button type="button" class="btn btn-primario" data-canal="whatsapp">Enviar pelo WhatsApp</button>
+          <button type="submit" class="btn btn-primario" data-canal="whatsapp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 1 8.1 18.500L4 20l1.500-4A8 8 0 1 1 20 11.500z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg>Enviar pelo WhatsApp</button>
           <button type="button" class="btn btn-contorno" data-canal="email">Enviar por e-mail</button>
         </div>
         <p class="aviso">Os dados abrem no seu WhatsApp ou e-mail para você revisar antes de enviar. Este site não guarda o que você digita. <a href="privacidade.html">Política de privacidade</a>.</p>
@@ -218,7 +223,12 @@
   <div class="wrap">
     <img class="logo" src="img/logo-reversa-branca.png" width="640" height="233" alt="Nexus" loading="lazy">
     <p>© 2026 Nexus Serviços e Distribuidora LTDA, CNPJ 67.768.402/0001-01. Q 23 Lote 12, Loja 01, Setor Tradicional, Brazlândia-DF.</p>
-    <a href="privacidade.html">Política de privacidade</a>
+    <nav class="rodape-menu" aria-label="Rodapé">
+      <a href="#fornecimento">Fornecimento</a>
+      <a href="#atendimento">Atendimento</a>
+      <a href="#contato">Contato</a>
+      <a href="privacidade.html">Política de privacidade</a>
+    </nav>
   </div>
 </footer>
 
