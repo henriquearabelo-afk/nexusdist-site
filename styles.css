@@ -79,7 +79,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .ficha-faixa .cnpj{font-family:var(--titulo);font-weight:700;font-size:.8rem;letter-spacing:.01em}
 .selo{font-family:var(--titulo);font-weight:800;font-size:.72rem;background:var(--branco);color:var(--azul);padding:.25rem .6rem;border-radius:3px}
 .ficha-corpo{position:relative;padding:1.4rem 1.25rem 1.1rem}
-.ficha-corpo::before{content:"";position:absolute;inset:0;background:url(img/icone-512.png) center/55% no-repeat;opacity:.05;pointer-events:none}
+.ficha-corpo::before{content:"";position:absolute;inset:0;background:url(img/marca-dagua.webp) center/55% no-repeat;opacity:.05;pointer-events:none}
 .ficha h2{font-size:1rem;font-weight:800;margin-bottom:1rem;position:relative}
 .ficha dl{position:relative;display:grid;gap:.8rem}
 .ficha dt{font-size:.78rem;color:var(--cinza-azulado);font-weight:600}
@@ -140,7 +140,8 @@ ul,ol,dl,dd{margin:0;padding:0}
 .dados{margin-top:2rem;display:grid;gap:1.4rem;padding:1.6rem;border:1px solid rgba(255,255,255,.28);border-radius:6px}
 .dados dt{font-size:.8rem;font-weight:600;color:var(--azul-claro);margin-bottom:.15rem}
 .dados dd{font-size:1rem;line-height:1.5}
-.dados a{color:var(--branco)}
+.dados a{color:var(--branco);display:inline-flex;align-items:center;min-height:2.75rem}
+.dados dd a:first-child:last-child{margin-block:-.5rem}
 
 /* Rodapé */
 .rodape{background:var(--azul);color:var(--branco);border-top:1px solid rgba(255,255,255,.22);padding-block:2rem;font-size:.875rem}
