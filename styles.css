@@ -41,7 +41,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--titulo);font-weight:700;font-size:.95rem;line-height:1;padding:.95rem 1.4rem;border-radius:6px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .btn-primario{background:var(--laranja);color:var(--grafite)}
 .btn-primario:hover{background:var(--laranja-escuro)}
-.btn-primario:active{background:var(--laranja-fundo)}
+.btn-primario:active{background:var(--laranja-fundo);color:#1A1A1A}
 .btn-contorno{border-color:rgba(255,255,255,.6);color:var(--branco);background:transparent}
 .btn-contorno:hover{background:var(--branco);color:var(--azul);border-color:var(--branco)}
 
@@ -94,6 +94,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .ficha dd strong{font-weight:700;color:var(--azul)}
 .ficha dd a{display:flex;align-items:center;min-height:2.75rem;width:fit-content;color:var(--azul);text-decoration-thickness:1px;text-underline-offset:.2em}
 .ficha :focus-visible{outline-color:var(--azul)}
+.ficha dd a,.dados dd a{overflow-wrap:anywhere}
 .ficha-rodape{background:var(--azul);color:var(--branco);font-weight:600;font-size:.78rem;padding:.7rem 1.25rem;text-align:center}
 
 /* Seções */
@@ -143,6 +144,8 @@ ul,ol,dl,dd{margin:0;padding:0}
 .campo label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.4rem}
 .campo input,.campo textarea{width:100%;font:inherit;color:var(--grafite);background:var(--branco);border:2px solid transparent;border-radius:6px;padding:.8rem .9rem}
 .campo textarea{min-height:8.5rem;resize:vertical}
+.campo ::placeholder{color:var(--cinza-azulado);opacity:1}
+.campo .opt{font-weight:400}
 .campo input:focus,.campo textarea:focus{outline:3px solid var(--laranja);outline-offset:1px}
 .campo [aria-invalid="true"]{border-color:var(--laranja);background:#FFF8EC}
 .btn .ic{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -156,6 +159,7 @@ ul,ol,dl,dd{margin:0;padding:0}
 .envio{display:grid;gap:1rem;padding:1.1rem 1.25rem;border:1px solid rgba(255,255,255,.28);border-radius:6px;background:rgba(255,255,255,.06)}
 .envio:focus{outline:3px solid var(--laranja);outline-offset:2px}
 .envio .acoes{margin-top:0}
+.copiado:empty{display:none}
 .dados{margin-top:2rem;padding:1.6rem;border:1px solid rgba(255,255,255,.28);border-radius:6px}
 .dados h3{color:var(--branco);font-size:1.05rem;font-weight:700;margin-bottom:1.1rem}
 .dados dl{display:grid;gap:1.1rem}
@@ -198,8 +202,14 @@ ul,ol,dl,dd{margin:0;padding:0}
 @media (max-width:900px){
   .menu a:not(.btn){display:none}
 }
+/* 320 px: logo 140 + gap + botão passava da tela (WCAG 1.4.10). */
+@media (max-width:359px){
+  .cabecalho .logo{width:112px}
+  .cabecalho .wrap{gap:1rem}
+}
 @media (max-width:640px){
   .fatos{flex-direction:column}
+  .fatos li{white-space:normal}
   .catalogo li{grid-template-columns:2.5rem minmax(0,1fr)}
   .catalogo svg{width:2rem;height:2rem}
   .catalogo p{grid-column:2}
@@ -215,9 +225,9 @@ ul,ol,dl,dd{margin:0;padding:0}
   .fab-zap{display:inline-flex;align-items:center;gap:.5rem;position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:60;min-height:3rem;padding:.8rem 1.1rem;border-radius:999px;background:var(--laranja);color:var(--grafite);font-family:var(--titulo);font-weight:700;font-size:.95rem;line-height:1;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(.5rem);transition:opacity .2s,transform .2s,visibility 0s .2s}
   .fab-zap.visivel{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
   .fab-zap:hover{background:var(--laranja-escuro)}
-  .fab-zap:active{background:var(--laranja-fundo)}
+  .fab-zap:active{background:var(--laranja-fundo);color:#1A1A1A}
   .fab-zap .ic{width:1.35rem;height:1.35rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .fab-zap:focus-visible{outline-color:var(--azul);outline-offset:3px}
+  .fab-zap:focus-visible{outline-color:var(--azul);outline-offset:3px;box-shadow:0 0 0 3px var(--branco),0 6px 18px rgba(0,0,0,.3)}
 }
 @media (prefers-reduced-motion:reduce){
   .fab-zap{transition:none!important;transform:none!important}

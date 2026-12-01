@@ -38,6 +38,7 @@
   var envio = document.getElementById("envio");
   var envioTexto = document.getElementById("envio-texto");
   var btnReabrir = document.getElementById("reabrir");
+  var copiado = document.getElementById("copiado");
   var ultimo = null;
 
   function valor(id) { return form.elements[id].value.trim(); }
@@ -73,7 +74,7 @@
       if (!validarCampo(id) && !primeiro) primeiro = id;
     });
     if (primeiro) {
-      resumo.textContent = "Corrija os campos marcados.";
+      resumo.textContent = "Corrija os campos com erro.";
       form.elements[primeiro].focus();
       return false;
     }
@@ -129,6 +130,7 @@
       msg = "Abrimos o WhatsApp com a sua mensagem. Revise e toque em enviar. Se ele não abriu, copie a mensagem e cole numa conversa com (61) 99670-0424.";
     }
     envioTexto.textContent = msg;
+    copiado.textContent = "";
     btnReabrir.hidden = !aberto;
     envio.hidden = false;
     envio.focus();
@@ -143,7 +145,13 @@
 
   function copiar() {
     if (!ultimo) return;
-    var pronto = function () { envioTexto.textContent += " Mensagem copiada."; };
+    /* Zera e escreve no próximo ciclo, para o leitor de tela anunciar também a segunda cópia. */
+    var aviso = function (msg) {
+      copiado.textContent = "";
+      setTimeout(function () { copiado.textContent = msg; }, 50);
+    };
+    var pronto = function () { aviso("Mensagem copiada."); };
+    var falhou = function () { aviso("Não foi possível copiar. Use o botão do WhatsApp ou do e-mail."); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(ultimo.texto).then(pronto, copiarReserva);
     } else {
@@ -151,14 +159,16 @@
     }
     function copiarReserva() {
       var area = document.createElement("textarea");
+      var ok = false;
       area.value = ultimo.texto;
       area.setAttribute("readonly", "");
       area.style.position = "fixed";
       area.style.opacity = "0";
       document.body.appendChild(area);
       area.select();
-      try { if (document.execCommand("copy")) pronto(); } catch (e) { /* sem permissão: nada a fazer */ }
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
       document.body.removeChild(area);
+      if (ok) pronto(); else falhou();
     }
   }
 

@@ -2,9 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nexus Serviços e Distribuidora | Informática, telefonia e escritório</title>
-<meta name="description" content="Nexus Serviços e Distribuidora LTDA (CNPJ 67.768.402/0001-01), de Brasília-DF. Equipamentos e suprimentos de informática, telefonia, escritório e papelaria para empresas e órgãos públicos, com nota fiscal eletrônica.">
+<title>Nexus Serviços e Distribuidora | Informática e escritório</title>
+<meta name="description" content="Informática, telefonia, escritório e papelaria para empresas e órgãos públicos. Cotação por escrito e nota fiscal eletrônica. Nexus, Brasília-DF.">
 <link rel="canonical" href="https://nexusdist.com.br/">
 <meta name="theme-color" content="#003472">
 <meta property="og:type" content="website">
@@ -14,7 +16,12 @@
 <meta property="og:description" content="Equipamentos e suprimentos de informática, telefonia, escritório e papelaria para empresas e órgãos públicos, com cotação por escrito e nota fiscal eletrônica.">
 <meta property="og:url" content="https://nexusdist.com.br/">
 <meta property="og:image" content="https://nexusdist.com.br/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nexus: informática, telefonia e escritório para empresas e órgãos públicos">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Nexus: informática, telefonia e escritório para empresas e órgãos públicos">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -25,12 +32,22 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Nexus Serviços e Distribuidora LTDA",
+  "@id": "https://nexusdist.com.br/#organizacao",
+  "name": "Nexus Serviços e Distribuidora",
+  "legalName": "NEXUS SERVIÇOS E DISTRIBUIDORA LTDA",
   "url": "https://nexusdist.com.br/",
   "logo": "https://nexusdist.com.br/img/icone-512.png",
   "taxID": "67.768.402/0001-01",
   "email": "nexusdistribuicaodf@gmail.com",
   "telephone": "+55-61-99670-0424",
+  "areaServed": "BR",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+55-61-99670-0424",
+    "email": "nexusdistribuicaodf@gmail.com",
+    "availableLanguage": "pt-BR"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Q 23 Lote 12, Loja 01, Setor Tradicional",
@@ -105,7 +122,7 @@
     <div class="atestados">
       <article class="atestado">
         <h3>Superior Tribunal de Justiça, novembro de 2026</h3>
-        <p>Material de rede CAT.6A (cabos, conectores, patch cords e extensões conectorizadas): 6 itens, 100% do contratado. O atestado registra que não houve atraso injustificado nem penalidade.</p>
+        <p>Material de rede (cabos, conectores, patch cords e extensões conectorizadas): 6 itens, 100% do contratado. O atestado registra que não houve atraso injustificado nem penalidade.</p>
       </article>
       <article class="atestado">
         <h3>Marinha, Comissão de Promoções de Oficiais, novembro de 2026</h3>
@@ -211,18 +228,20 @@
       <form class="form" id="form-cotacao" novalidate>
         <div class="duo">
           <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome"><p class="campo-erro" id="erro-nome"></p></div>
-          <div class="campo"><label for="org">Empresa ou órgão</label><input id="org" name="org" type="text" autocomplete="organization"></div>
+          <div class="campo"><label for="org">Empresa ou órgão <span class="opt">(opcional)</span></label><input id="org" name="org" type="text" autocomplete="organization"></div>
         </div>
         <div class="campo"><label for="retorno">Telefone ou e-mail para retorno</label><input id="retorno" name="retorno" type="text" required autocapitalize="none" spellcheck="false" placeholder="(61) 99999-9999 ou nome@empresa.com.br" aria-describedby="erro-retorno"><p class="campo-erro" id="erro-retorno"></p></div>
         <div class="campo"><label for="pedido">O que você precisa</label><textarea id="pedido" name="pedido" required placeholder="Item, quantidade, prazo e local de entrega" aria-describedby="erro-pedido"></textarea><p class="campo-erro" id="erro-pedido"></p></div>
         <p class="aviso">Ao enviar, abrimos o seu WhatsApp ou programa de e-mail com a mensagem pronta, para você revisar antes de mandar. Este site não guarda o que você digita. <a href="privacidade.html">Política de privacidade</a>.</p>
+        <noscript><p class="aviso">Sem JavaScript o formulário não funciona. Use o WhatsApp, (61) 99670-0424, ou o e-mail nexusdistribuicaodf@gmail.com.</p></noscript>
         <p class="erro" id="erro" role="alert"></p>
         <div class="acoes">
           <button type="submit" class="btn btn-primario" data-canal="whatsapp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 1 8.1 18.500L4 20l1.500-4A8 8 0 1 1 20 11.500z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg>Enviar pelo WhatsApp</button>
           <button type="button" class="btn btn-contorno" data-canal="email">Enviar por e-mail</button>
         </div>
-        <div class="envio" id="envio" role="status" tabindex="-1" hidden>
+        <div class="envio" id="envio" role="group" aria-labelledby="envio-texto" tabindex="-1" hidden>
           <p id="envio-texto"></p>
+          <p id="copiado" class="copiado" role="status"></p>
           <div class="acoes">
             <button type="button" class="btn btn-contorno" id="copiar">Copiar mensagem</button>
             <button type="button" class="btn btn-contorno" id="reabrir">Abrir de novo</button>
