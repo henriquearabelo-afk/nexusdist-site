@@ -39,6 +39,7 @@
   var envioTexto = document.getElementById("envio-texto");
   var btnReabrir = document.getElementById("reabrir");
   var copiado = document.getElementById("copiado");
+  var anuncio = document.getElementById("anuncio");
   var ultimo = null;
 
   function valor(id) { return form.elements[id].value.trim(); }
@@ -120,6 +121,13 @@
     return true;
   }
 
+  /* Região viva persistente (#anuncio): zera e escreve no ciclo seguinte para o leitor de tela
+     anunciar também um texto repetido. O painel visível não recebe foco: o próximo Tab já cai nos botões dele. */
+  function anunciar(msg) {
+    anuncio.textContent = "";
+    setTimeout(function () { anuncio.textContent = msg; }, 50);
+  }
+
   function mostrarEnvio(canal, aberto) {
     var msg;
     if (!aberto) {
@@ -133,7 +141,8 @@
     copiado.textContent = "";
     btnReabrir.hidden = !aberto;
     envio.hidden = false;
-    envio.focus();
+    anunciar(msg);
+    envio.scrollIntoView({ block: "nearest" });
   }
 
   function enviar(canal) {
@@ -145,10 +154,9 @@
 
   function copiar() {
     if (!ultimo) return;
-    /* Zera e escreve no próximo ciclo, para o leitor de tela anunciar também a segunda cópia. */
     var aviso = function (msg) {
-      copiado.textContent = "";
-      setTimeout(function () { copiado.textContent = msg; }, 50);
+      copiado.textContent = msg;
+      anunciar(msg);
     };
     var pronto = function () { aviso("Mensagem copiada."); };
     var falhou = function () { aviso("Não foi possível copiar. Use o botão do WhatsApp ou do e-mail."); };

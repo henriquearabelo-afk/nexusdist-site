@@ -232,21 +232,23 @@
         </div>
         <div class="campo"><label for="retorno">Telefone ou e-mail para retorno</label><input id="retorno" name="retorno" type="text" required autocapitalize="none" spellcheck="false" placeholder="(61) 99999-9999 ou nome@empresa.com.br" aria-describedby="erro-retorno"><p class="campo-erro" id="erro-retorno"></p></div>
         <div class="campo"><label for="pedido">O que você precisa</label><textarea id="pedido" name="pedido" required placeholder="Item, quantidade, prazo e local de entrega" aria-describedby="erro-pedido"></textarea><p class="campo-erro" id="erro-pedido"></p></div>
-        <p class="aviso">Ao enviar, abrimos o seu WhatsApp ou programa de e-mail com a mensagem pronta, para você revisar antes de mandar. Este site não guarda o que você digita. <a href="privacidade.html">Política de privacidade</a>.</p>
+        <p class="aviso">Ao enviar, abrimos o seu WhatsApp ou programa de e-mail com a mensagem pronta, para você revisar antes de mandar. Este site não guarda o que você digita.</p>
+        <p class="aviso"><a class="link-alvo" href="privacidade.html">Ler a política de privacidade</a></p>
         <noscript><p class="aviso">Sem JavaScript o formulário não funciona. Use o WhatsApp, (61) 99670-0424, ou o e-mail nexusdistribuicaodf@gmail.com.</p></noscript>
         <p class="erro" id="erro" role="alert"></p>
         <div class="acoes">
           <button type="submit" class="btn btn-primario" data-canal="whatsapp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 0 1 8.1 18.500L4 20l1.500-4A8 8 0 1 1 20 11.500z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2z"/></svg>Enviar pelo WhatsApp</button>
           <button type="button" class="btn btn-contorno" data-canal="email">Enviar por e-mail</button>
         </div>
-        <div class="envio" id="envio" role="group" aria-labelledby="envio-texto" tabindex="-1" hidden>
+        <div class="envio" id="envio" hidden>
           <p id="envio-texto"></p>
-          <p id="copiado" class="copiado" role="status"></p>
+          <p id="copiado" class="copiado" aria-hidden="true"></p>
           <div class="acoes">
             <button type="button" class="btn btn-contorno" id="copiar">Copiar mensagem</button>
             <button type="button" class="btn btn-contorno" id="reabrir">Abrir de novo</button>
           </div>
         </div>
+        <p class="so-leitor" id="anuncio" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>
     </div>
 
@@ -265,7 +267,7 @@
 
 <footer class="rodape">
   <div class="wrap">
-    <img class="logo" src="img/logo-reversa-branca.png" width="360" height="132" alt="Nexus" loading="lazy">
+    <img class="logo" src="img/logo-reversa-branca.png" width="360" height="132" alt="Nexus">
     <p>© 2026 Nexus Serviços e Distribuidora LTDA, CNPJ 67.768.402/0001-01.</p>
     <nav class="rodape-menu" aria-label="Rodapé">
       <a href="#fornecimento">Fornecimento</a>
