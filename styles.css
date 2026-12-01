@@ -127,6 +127,11 @@ ul,ol,dl,dd{margin:0;padding:0}
 .verifica li{list-style:none;position:relative;padding-left:1.9rem}
 .verifica li::before{content:"";position:absolute;left:0;top:.35em;width:1.1rem;height:.6rem;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg) scale(.9);transform-origin:center}
 
+/* Atestados: prova emitida por terceiros */
+.atestados{margin-top:2.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem)}
+.atestado{border-top:4px solid var(--azul);padding-top:1.4rem}
+.atestado h3{font-size:1.2rem;font-weight:800;margin-bottom:.9rem}
+
 /* Contato (azul) */
 .contato{background:var(--azul);color:var(--branco);border-top:4px solid var(--laranja)}
 .contato h2{color:var(--branco)}
@@ -183,7 +188,7 @@ ul,ol,dl,dd{margin:0;padding:0}
   .barras{width:100%;height:clamp(4rem,11vw,6.5rem);opacity:.9}
   .etapas{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 1.5rem}
   .etapas li::after{display:none}
-  .publicos{grid-template-columns:minmax(0,1fr)}
+  .publicos,.atestados{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:901px) and (max-width:1100px){
   .fatos{flex-direction:column}
