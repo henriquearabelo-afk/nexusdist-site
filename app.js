@@ -13,6 +13,25 @@
     marcar();
   }
 
+  /* Botão fixo de WhatsApp (celular): some enquanto o herói ou o formulário estão na tela,
+     porque ali já existe um botão de ação. Sem IntersectionObserver, fica sempre visível. */
+  var fab = document.getElementById("fab-zap");
+  if (fab) {
+    var heroi = document.querySelector(".topo-heroi");
+    var contato = document.getElementById("contato");
+    if (!("IntersectionObserver" in window) || !heroi || !contato) {
+      fab.classList.add("visivel");
+    } else {
+      var naTela = { heroi: true, contato: false };
+      var io = new IntersectionObserver(function (itens) {
+        itens.forEach(function (i) { naTela[i.target === heroi ? "heroi" : "contato"] = i.isIntersecting; });
+        fab.classList.toggle("visivel", !naTela.heroi && !naTela.contato);
+      });
+      io.observe(heroi);
+      io.observe(contato);
+    }
+  }
+
   var form = document.getElementById("form-cotacao");
   if (!form) return;
   var resumo = document.getElementById("erro");
