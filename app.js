@@ -3,6 +3,7 @@
 (function () {
   var WHATSAPP = "5561996700424";
   var EMAIL = "nexusdistribuicaodf@gmail.com";
+  var LIMITE_URL = 1900; /* wa.me e mailto falham em silêncio acima de ~2000 caracteres */
 
   /* Cabeçalho fixo: ganha o fio laranja e a sombra assim que a página rola. */
   var topo = document.getElementById("topo");
@@ -14,14 +15,67 @@
 
   var form = document.getElementById("form-cotacao");
   if (!form) return;
-  var erro = document.getElementById("erro");
-  var CAMPOS = [
-    { id: "nome", nome: "seu nome" },
-    { id: "retorno", nome: "um telefone ou e-mail para retorno" },
-    { id: "pedido", nome: "o que você precisa" }
-  ];
+  var resumo = document.getElementById("erro");
+  var envio = document.getElementById("envio");
+  var envioTexto = document.getElementById("envio-texto");
+  var btnReabrir = document.getElementById("reabrir");
+  var ultimo = null;
 
   function valor(id) { return form.elements[id].value.trim(); }
+
+  /* E-mail simples, ou telefone com 10 a 13 dígitos (DDD, com ou sem +55). */
+  function contatoValido(v) {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
+    if (!/^[+()\d\s.-]+$/.test(v)) return false;
+    var digitos = v.replace(/\D/g, "").length;
+    return digitos >= 10 && digitos <= 13;
+  }
+
+  var REGRAS = {
+    nome: function (v) { return v ? "" : "Informe seu nome."; },
+    retorno: function (v) {
+      if (!v) return "Informe um telefone ou e-mail para retorno.";
+      return contatoValido(v) ? "" : "Confira o retorno: use um telefone com DDD, como (61) 99999-9999, ou um e-mail, como nome@empresa.com.br.";
+    },
+    pedido: function (v) { return v ? "" : "Descreva o item e a quantidade."; }
+  };
+  var IDS = ["nome", "retorno", "pedido"];
+
+  function validarCampo(id) {
+    var msg = REGRAS[id](valor(id));
+    form.elements[id].setAttribute("aria-invalid", msg ? "true" : "false");
+    document.getElementById("erro-" + id).textContent = msg;
+    return !msg;
+  }
+
+  function validar() {
+    var primeiro = null;
+    IDS.forEach(function (id) {
+      if (!validarCampo(id) && !primeiro) primeiro = id;
+    });
+    if (primeiro) {
+      resumo.textContent = "Corrija os campos marcados.";
+      form.elements[primeiro].focus();
+      return false;
+    }
+    resumo.textContent = "";
+    return true;
+  }
+
+  /* Valida ao sair do campo (depois de editado) e some o erro assim que a pessoa corrige. */
+  IDS.forEach(function (id) {
+    var el = form.elements[id];
+    el.addEventListener("input", function () {
+      el.dataset.editado = "1";
+      if (el.getAttribute("aria-invalid") === "true") {
+        validarCampo(id);
+        if (IDS.every(function (i) { return form.elements[i].getAttribute("aria-invalid") !== "true"; })) resumo.textContent = "";
+      }
+    });
+    el.addEventListener("blur", function () {
+      if (el.dataset.editado) validarCampo(id);
+    });
+  });
 
   function montarTexto() {
     var linhas = ["Olá, gostaria de uma cotação.", "", "Nome: " + valor("nome")];
@@ -30,45 +84,62 @@
     return linhas.join("\n");
   }
 
-  function validar() {
-    var faltando = [];
-    CAMPOS.forEach(function (c) {
-      var el = form.elements[c.id];
-      var vazio = !valor(c.id);
-      el.setAttribute("aria-invalid", vazio ? "true" : "false");
-      if (vazio) {
-        el.setAttribute("aria-describedby", "erro");
-        faltando.push(c);
-      } else {
-        el.removeAttribute("aria-describedby");
-      }
-    });
-    if (faltando.length) {
-      erro.textContent = "Preencha " + faltando.map(function (c) { return c.nome; }).join(", ") + ".";
-      form.elements[faltando[0].id].focus();
-      return false;
-    }
-    erro.textContent = "";
+  function urlDo(canal, texto) {
+    var t = encodeURIComponent(texto);
+    return canal === "email"
+      ? "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Pedido de cotação") + "&body=" + t
+      : "https://wa.me/" + WHATSAPP + "?text=" + t;
+  }
+
+  /* Devolve false quando a mensagem é longa demais para abrir direto. */
+  function abrir(canal, texto) {
+    var url = urlDo(canal, texto);
+    if (url.length > LIMITE_URL) return false;
+    if (canal === "email") window.location.href = url;
+    else window.open(url, "_blank", "noopener");
     return true;
   }
 
-  /* Limpa o aviso do campo assim que a pessoa começa a corrigir. */
-  CAMPOS.forEach(function (c) {
-    form.elements[c.id].addEventListener("input", function () {
-      if (this.getAttribute("aria-invalid") === "true" && this.value.trim()) {
-        this.setAttribute("aria-invalid", "false");
-        this.removeAttribute("aria-describedby");
-      }
-    });
-  });
+  function mostrarEnvio(canal, aberto) {
+    var msg;
+    if (!aberto) {
+      msg = "A mensagem ficou longa demais para abrir direto. Copie o texto e cole no WhatsApp, (61) 99670-0424, ou no e-mail " + EMAIL + ".";
+    } else if (canal === "email") {
+      msg = "Abrimos o seu programa de e-mail com a mensagem pronta. Se nada abriu, copie a mensagem e envie para " + EMAIL + ".";
+    } else {
+      msg = "Abrimos o WhatsApp com a sua mensagem. Revise e toque em enviar. Se ele não abriu, copie a mensagem e cole numa conversa com (61) 99670-0424.";
+    }
+    envioTexto.textContent = msg;
+    btnReabrir.hidden = !aberto;
+    envio.hidden = false;
+    envio.focus();
+  }
 
   function enviar(canal) {
     if (!validar()) return;
-    var texto = montarTexto();
-    if (canal === "email") {
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Pedido de cotação") + "&body=" + encodeURIComponent(texto);
+    envio.hidden = true;
+    ultimo = { canal: canal, texto: montarTexto() };
+    mostrarEnvio(canal, abrir(canal, ultimo.texto));
+  }
+
+  function copiar() {
+    if (!ultimo) return;
+    var pronto = function () { envioTexto.textContent += " Mensagem copiada."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ultimo.texto).then(pronto, copiarReserva);
     } else {
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+      copiarReserva();
+    }
+    function copiarReserva() {
+      var area = document.createElement("textarea");
+      area.value = ultimo.texto;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { if (document.execCommand("copy")) pronto(); } catch (e) { /* sem permissão: nada a fazer */ }
+      document.body.removeChild(area);
     }
   }
 
@@ -79,7 +150,10 @@
   });
 
   form.addEventListener("click", function (ev) {
-    var botao = ev.target.closest("button[data-canal='email']");
-    if (botao) enviar("email");
+    var botao = ev.target.closest("button");
+    if (!botao) return;
+    if (botao.dataset.canal === "email") enviar("email");
+    else if (botao.id === "copiar") copiar();
+    else if (botao.id === "reabrir" && ultimo) abrir(ultimo.canal, ultimo.texto);
   });
 })();
