@@ -2,7 +2,7 @@
    Nada é enviado a servidor nem guardado pelo site. */
 (function () {
   var WHATSAPP = "5561996700424";
-  var EMAIL = "nexusdistribuicaodf@gmail.com";
+  var EMAIL = "contato@nexusdist.com.br";
   var LIMITE_URL = 1900; /* wa.me e mailto falham em silêncio acima de ~2000 caracteres */
 
   /* Cabeçalho fixo: ganha o fio laranja e a sombra assim que a página rola. */
